@@ -2,7 +2,7 @@
   "name": "vscode-template-generate-tool",
   "displayName": "Vscode Template Generate Tool",
   "description": "快速配置prop和label，生成el-form和el-table代码",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "publisher": "jzh",
   "icon": "icons/logo.png",
   "homepage": "https://github.com/jzh2/vscode-template-generate-tool/blob/main/README.md",
@@ -370,6 +370,16 @@
           "command": "vscode-template-generate-tool.copyCertCode",
           "when": "explorerViewletVisible",
           "group": "5_cutcopypaste@99"
+        }
+      ],
+      "scm/sourceControl": [
+        {
+          "command": "vscode-template-generate-tool.npmRunServe",
+          "group": "99_terminal@-1"
+        },
+        {
+          "submenu": "vscode-template-generate-tool.terminal",
+          "group": "99_terminal@0"
         }
       ],
       "editor/context": [

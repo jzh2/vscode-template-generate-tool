@@ -18,17 +18,10 @@ export function getTerminalDisposable(
           ) || ''
       }
       if (content) {
-        await commands.executeCommand('openInIntegratedTerminal')
-        // commands.executeCommand('workbench.action.terminal.new')
-        // commands.executeCommand('workbench.action.terminal.sendSequence', {
-        //   text: `cd ${uri._fsPath}\r`
-        // })
-        await commands.executeCommand(
-          'workbench.action.terminal.sendSequence',
-          {
-            text: `${content}\r`
-          }
-        )
+        // openInIntegratedTerminal 依赖右键传入的资源，从 SCM 菜单调用时不会打开终端
+        const terminal = window.createTerminal()
+        terminal.show()
+        terminal.sendText(content)
       } else {
         const yes: MessageItem = { title: '是' }
         const no: MessageItem = { title: '否', isCloseAffordance: true }

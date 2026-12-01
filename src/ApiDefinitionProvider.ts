@@ -40,6 +40,11 @@ export class ApiDefinitionProvider implements DefinitionProvider {
       const folderPath = join(projectPath, 'src', 'api')
       async function findMethodInFile(file: string): Promise<Location | void> {
         return new Promise(async resolve => {
+          // .d.ts 是 TypeScript 类型声明文件，acorn 无法解析，跳过
+          if (file.endsWith('.d.ts')) {
+            resolve()
+            return
+          }
           const filePath = join(folderPath, file)
           if (statSync(filePath).isDirectory()) {
             // 子文件夹找到任意一个也返回
