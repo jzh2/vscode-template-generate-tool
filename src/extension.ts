@@ -10,6 +10,7 @@ import { getGenerateDisposable } from './generateDisposable'
 import { CopyFunctionHoverProvider } from './CopyFunctionHoverProvider'
 import { FunctionDefinitionProvider } from './FunctionDefinitionProvider'
 import { ApiDefinitionProvider } from './ApiDefinitionProvider'
+import { ImportPathDefinitionProvider } from './ImportPathDefinitionProvider'
 import { ComponentDefinitionProvider } from './ComponentDefinitionProvider'
 import { getComponentDocumentDisposable } from './componentDocumentDisposable'
 import { getComponentImportDisposable } from './componentImportDisposable'
@@ -90,6 +91,17 @@ export function activate(context: ExtensionContext) {
   availableLanguages.forEach(language => {
     context.subscriptions.push(
       languages.registerDefinitionProvider(language, apiDefinitionProvider)
+    )
+  })
+
+  // 查找导入路径定义（省略 .vue 后缀）
+  const importPathDefinitionProvider = new ImportPathDefinitionProvider()
+  availableLanguages.forEach(language => {
+    context.subscriptions.push(
+      languages.registerDefinitionProvider(
+        language,
+        importPathDefinitionProvider
+      )
     )
   })
 
