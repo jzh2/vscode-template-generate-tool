@@ -9,15 +9,14 @@ import {
 } from 'vscode'
 import { parse, FunctionExpression } from 'acorn'
 import { simple } from 'acorn-walk'
-import { parse as parse5 } from 'parse5'
-import {
-  Node,
-  Element,
-  Document,
-  DocumentFragment,
-  Template,
-  TextNode
-} from 'parse5/dist/tree-adapters/default'
+import { parse as parse5, type DefaultTreeAdapterTypes } from 'parse5'
+
+type Node = DefaultTreeAdapterTypes.Node
+type Element = DefaultTreeAdapterTypes.Element
+type Document = DefaultTreeAdapterTypes.Document
+type DocumentFragment = DefaultTreeAdapterTypes.DocumentFragment
+type Template = DefaultTreeAdapterTypes.Template
+type TextNode = DefaultTreeAdapterTypes.TextNode
 
 // Api定义实例
 export class FunctionDefinitionProvider implements DefinitionProvider {

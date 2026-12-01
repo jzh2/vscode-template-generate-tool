@@ -45,6 +45,7 @@
         {
           "type": "webview",
           "id": "vscode-template-generate-tool.generate-webview",
+          "icon": "icons/logo.svg",
           "name": "模板生成"
         }
       ]
@@ -766,14 +767,14 @@
     ]
   },
   "devDependencies": {
-    "@babel/preset-env": "^7.28.5",
-    "@types/node": "^20.11.19",
+    "@babel/preset-env": "^7.29.14",
+    "@types/node": "^20.19.43",
     "@types/vscode": "^1.74.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "acorn": "^8.11.3",
-    "acorn-walk": "^8.3.2",
-    "parse5": "^7.1.2"
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
+    "parse5": "^8.1.1"
   }
 }
