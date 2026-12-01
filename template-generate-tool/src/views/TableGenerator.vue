@@ -466,8 +466,6 @@ export default {
             this.changeCount(anotherList.list.length, true)
             anotherList.list.forEach((item, index) => {
               const { prop, label, type } = item
-              this.dataList[index].prop = prop
-              this.dataList[index].label = label
               const enumTypes = [
                 'bsSelect',
                 'elSelect',
@@ -476,9 +474,15 @@ export default {
                 'bsCheckbox',
                 'elCheckbox'
               ]
-              this.dataList[index].type = enumTypes.includes(type)
-                ? 'enum'
-                : type
+              this.changeType(
+                {
+                  ...this.dataList[index],
+                  prop,
+                  label,
+                  type: enumTypes.includes(type) ? 'enum' : type
+                },
+                index
+              )
             })
           } else {
             this.$tip.warning('无表格数据')

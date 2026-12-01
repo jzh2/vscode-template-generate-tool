@@ -520,9 +520,15 @@ export default {
             this.changeCount(anotherList.list.length, true)
             anotherList.list.forEach((item, index) => {
               const { prop, label, type } = item
-              this.dataList[index].prop = prop
-              this.dataList[index].label = label
-              this.dataList[index].type = type === 'enum' ? 'bsSelect' : type
+              this.changeType(
+                {
+                  ...this.dataList[index],
+                  prop,
+                  label,
+                  type: type === 'enum' ? 'bsSelect' : type
+                },
+                index
+              )
             })
           } else {
             this.$tip.warning('无表格数据')
