@@ -1,4 +1,6 @@
-import { commands, workspace, MessageItem, window } from 'vscode'
+import { commands, workspace, MessageItem, window, Uri } from 'vscode'
+import { dirname } from 'path'
+import { existsSync, statSync } from 'fs'
 
 // 终端命令
 export function getTerminalDisposable(
@@ -8,7 +10,7 @@ export function getTerminalDisposable(
 ) {
   return commands.registerCommand(
     `vscode-template-generate-tool.${commandName}`,
-    async () => {
+    async (resource?: Uri | { rootUri?: Uri }) => {
       let content = commandContent
       if (!content) {
         const configuration = workspace.getConfiguration()
@@ -18,8 +20,15 @@ export function getTerminalDisposable(
           ) || ''
       }
       if (content) {
-        // openInIntegratedTerminal 依赖右键传入的资源，从 SCM 菜单调用时不会打开终端
-        const terminal = window.createTerminal()
+        // 优先使用右键选中的目录；SCM 菜单传入的是 SourceControl，取 rootUri
+        const uri = resource instanceof Uri ? resource : resource?.rootUri
+        let cwd: string | undefined
+        if (uri && uri.fsPath && existsSync(uri.fsPath)) {
+          cwd = statSync(uri.fsPath).isDirectory()
+            ? uri.fsPath
+            : dirname(uri.fsPath)
+        }
+        const terminal = cwd ? window.createTerminal({ cwd }) : window.createTerminal()
         terminal.show()
         terminal.sendText(content)
       } else {
